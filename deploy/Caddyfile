@@ -1,0 +1,12 @@
+# Plain HTTP inside the container. HTTPS is terminated by the shared nginx proxy
+# container, which reaches this one as tomici-web:80 on ssd-net (see deploy/nginx/).
+{
+	auto_https off
+	admin off
+}
+
+:80 {
+	root * /srv
+	encode gzip
+	file_server
+}

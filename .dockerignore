@@ -1,0 +1,23 @@
+# Keep the image to the public website only
+.git
+.github
+.gitignore
+.dockerignore
+.idea
+.vscode
+**/.DS_Store
+Dockerfile
+deploy
+drafts
+Readme.txt
+*.zip
+
+# CV sources (only the PDFs are published)
+cv/*.tex
+cv/*.jpg
+cv/*.aux
+cv/*.log
+cv/*.out
+cv/*.synctex.gz
+cv/*.fls
+cv/*.fdb_latexmk
