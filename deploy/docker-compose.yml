@@ -1,5 +1,5 @@
 # Copied to /opt/docker/tomici.ro/docker-compose.yml on the server by the deploy workflow.
-# No public ports: the shared nginx proxy (container "nginx", /opt/docker/ssd-project/nginx-proxy)
+# No public ports: the shared nginx proxy (container "nginx", /opt/docker/nginx-proxy)
 # reaches this container by name over the ssd-net network and handles HTTPS.
 services:
   web:
