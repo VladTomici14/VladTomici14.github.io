@@ -10,7 +10,7 @@ Dockerfile
 deploy/*
 !deploy/Caddyfile
 drafts
-Readme.txt
+readme.txt
 *.zip
 
 # CV sources (only the PDFs are published)
