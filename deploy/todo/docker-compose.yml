@@ -1,0 +1,26 @@
+# Personal todo board (Tasks.md), served at https://tomici.ro/todo/
+# Copy to /opt/docker/todo/docker-compose.yml on the server and run `docker compose up -d`.
+# No public ports: the shared nginx proxy reaches this container as tasks-md:8080 over ssd-net.
+# Access is protected by HTTP basic auth in nginx (Tasks.md has no login of its own).
+services:
+  tasks:
+    image: baldissaramatheus/tasks.md:latest
+    container_name: tasks-md
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TITLE=Todo
+      - BASE_PATH=/todo
+    volumes:
+      # Every lane is a directory and every task a Markdown file in here
+      - ./tasks:/tasks
+      # custom.css (themes) lives here
+      - ./config:/config
+    networks:
+      - ssd-net
+
+networks:
+  ssd-net:
+    name: ssd-net
+    external: true
